@@ -1,5 +1,5 @@
 {
-  "name": "my-towns-bot",
+  "name": "towns-bot",
   "version": "0.0.1",
   "type": "module",
   "main": "src/index.ts",
@@ -14,9 +14,11 @@
   },
   "dependencies": {
     "@connectrpc/connect-node": "^2.1.0",
+    "@prisma/client": "^6.19.0",
     "@towns-protocol/bot": "^0.0.415",
     "@towns-protocol/proto": "^0.0.415",
     "@towns-protocol/web3": "^0.0.415",
+    "dotenv": "^17.2.3",
     "hono": "^4.7.11",
     "viem": "^2.29.3"
   },
@@ -29,6 +31,7 @@
     "eslint-import-resolver-typescript": "^4.3.2",
     "eslint-plugin-import-x": "^4.10.2",
     "eslint-plugin-tsdoc": "^0.3.0",
+    "prisma": "^6.19.0",
     "typescript": "~5.8.3"
   },
   "files": [

@@ -3,11 +3,15 @@ import type { PlainMessage, SlashCommand } from '@towns-protocol/proto'
 const commands = [
     {
         name: 'help',
-        description: 'Get help with bot commands',
+        description: 'Show help message',
     },
     {
-        name: 'time',
-        description: 'Get the current time',
+        name: 'create',
+        description: 'Create a new bounty (admin only)',
+    },
+    {
+        name: 'cancel',
+        description: 'Cancel bounty creation in progress (admin only)',
     },
 ] as const satisfies PlainMessage<SlashCommand>[]
 

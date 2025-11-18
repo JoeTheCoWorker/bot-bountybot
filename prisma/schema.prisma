@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Bounty {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  // Bounty configuration
+  rewardAmount      String   // ETH amount as string (e.g., "0.1")
+  prompt            String   // Bounty prompt/description
+  allowImages       Boolean  @default(false)
+  numberOfWinners   Int      @default(1) // Number of winners that can be selected
+  submissionDeadline DateTime?
+  
+  // Channel/thread info
+  channelId         String
+  threadId          String?  // Thread for submissions
+  bountyMessageId  String   // Message ID of the bounty card
+  
+  // Creator
+  createdBy         String   // User ID (0x...)
+  
+  // Status
+  status            String   @default("open") // open, closed, completed
+  
+  // Winner
+  winnerId          String?
+  winnerSubmissionId String?
+  payoutTxHash      String?
+  
+  // Relations
+  submissions       Submission[]
+  
+  @@index([channelId])
+  @@index([status])
+  @@index([createdBy])
+}
+
+model Submission {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  
+  // Bounty relation
+  bountyId          String
+  bounty            Bounty   @relation(fields: [bountyId], references: [id], onDelete: Cascade)
+  
+  // Submission content
+  text              String
+  imageUrl          String?  // Optional image URL
+  
+  // Submitter
+  submittedBy       String   // User ID (0x...)
+  
+  // Thread info
+  channelId         String
+  threadId          String?  // Thread where submission was posted
+  submissionMessageId String? // Message ID of the submission post
+  
+  // Status
+  status            String   @default("pending") // pending, approved, rejected
+  
+  @@index([bountyId])
+  @@index([submittedBy])
+  @@index([status])
+}
